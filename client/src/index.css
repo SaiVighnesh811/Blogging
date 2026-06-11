@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Sora:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: #F8F7FF;
+    color: #1F1235;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Sora', sans-serif;
+    letter-spacing: -0.025em;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #E5E3FF; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #c4b5fd; }
+
+/* Utility classes */
+@layer utilities {
+  .glass-card {
+    @apply backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl;
+  }
+
+  .card-light {
+    @apply bg-white border border-[#E5E3FF] rounded-2xl shadow-sm;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-purple-600 to-pink-500 bg-clip-text text-transparent;
+  }
+
+  .gradient-btn {
+    @apply bg-gradient-to-r from-purple-600 to-pink-500 hover:from-purple-700 hover:to-pink-600 text-white font-semibold shadow-md hover:shadow-purple-200 transition-all duration-300 hover:scale-[1.02];
+  }
+
+  .shimmer-bg {
+    @apply bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 animate-pulse;
+  }
+}
+
+/* React Quill - Light Theme Overrides */
+.ql-toolbar {
+  background: #F8F7FF !important;
+  border-color: #E5E3FF !important;
+  border-radius: 12px 12px 0 0;
+}
+.ql-container {
+  border-color: #E5E3FF !important;
+  border-radius: 0 0 12px 12px;
+  min-height: 260px;
+}
+.ql-editor {
+  min-height: 250px;
+  color: #1F1235;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.ql-editor.ql-blank::before {
+  color: #9CA3AF;
+  font-style: normal;
+}
+.ql-snow .ql-stroke { stroke: #6B7280; }
+.ql-snow .ql-fill, .ql-snow .ql-stroke.ql-fill { fill: #6B7280; }
